@@ -1,0 +1,13 @@
+{
+  "name": "@pjyk-web/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*"
+  },
+  "devDependencies": {
+    "@pjyk-web/tsconfig": "workspace:*",
+    "vite": "catalog:"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "extends": "@pjyk-web/tsconfig/vite.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"
+  },
+  "include": ["vite.config.ts"]
+}
