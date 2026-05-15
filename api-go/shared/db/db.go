@@ -1,6 +1,8 @@
 package db
 
 import (
+	"shared/config"
+
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	"gorm.io/gorm/schema"
@@ -12,7 +14,9 @@ func InitDB() (err error) {
 	if db != nil {
 		return
 	}
-	dsn := "user=jim dbname=pjyk host=localhost port=5432 sslmode=disable"
+
+	dsn := config.Get().Database.DSN
+
 	db, err = gorm.Open(postgres.Open(dsn), &gorm.Config{
 		NamingStrategy: schema.NamingStrategy{
 			SingularTable: true,

@@ -2,14 +2,18 @@ package main
 
 import (
 	"client/handler"
+	"shared/config"
 	"shared/db"
 
 	"github.com/gin-gonic/gin"
 )
 
 func main() {
-	err := db.InitDB()
-	if err != nil {
+	if err := config.Load(".", "./config"); err != nil {
+		panic(err)
+	}
+
+	if err := db.InitDB(); err != nil {
 		panic(err)
 	}
 
@@ -17,8 +21,7 @@ func main() {
 
 	handler.RegisterAnimeRoutes(r)
 
-	err = r.Run(":8080")
-	if err != nil {
+	if err := r.Run(":8080"); err != nil {
 		panic(err)
 	}
 }
