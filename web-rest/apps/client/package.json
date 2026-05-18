@@ -11,11 +11,11 @@
   },
   "dependencies": {
     "@element-plus/icons-vue": "catalog:",
+    "@mdit/plugin-katex": "^0.25.2",
     "@pjyk-web/shared": "workspace:*",
     "@tailwindcss/vite": "catalog:",
     "@tanstack/vue-query": "^5.100.9",
     "@unhead/vue": "^3.1.0",
-    "@vscode/markdown-it-katex": "^1.1.2",
     "axios": "^1.16.0",
     "element-plus": "catalog:",
     "github-markdown-css": "^5.9.0",

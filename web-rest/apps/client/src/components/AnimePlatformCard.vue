@@ -10,6 +10,7 @@ const props = defineProps<{
 
 const platformConfig = computed(() => getPlatformConfig(props.mapping.sourcePlatform));
 const animeUrl = computed(() => platformConfig.value.getAnimeUrl?.(props.mapping.platformId));
+const formater = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 </script>
 
 <template>
@@ -46,9 +47,17 @@ const animeUrl = computed(() => platformConfig.value.getAnimeUrl?.(props.mapping
         <span class="text-gray-500">标准化评分</span>
         <span class="font-bold text-blue-600">{{ mapping.normalizedScore.toFixed(1) }}</span>
       </template>
+      <template v-if="mapping.rawPopularity != null">
+        <span class="text-gray-500">原始人气</span>
+        <span class="font-medium text-gray-700 tabular-nums">{{
+          formater.format(mapping.rawPopularity)
+        }}</span>
+      </template>
       <template v-if="mapping.normalizedPopularity != null">
         <span class="text-gray-500">标准化人气</span>
-        <span class="font-medium text-gray-700">{{ mapping.normalizedPopularity.toFixed(0) }}</span>
+        <span class="font-medium text-gray-700 tabular-nums">{{
+          formater.format(mapping.normalizedPopularity)
+        }}</span>
       </template>
     </div>
   </a>
