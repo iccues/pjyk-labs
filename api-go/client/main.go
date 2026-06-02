@@ -20,6 +20,7 @@ func main() {
 	r := gin.Default()
 
 	handler.RegisterAnimeRoutes(r)
+	handler.RegisterGraphQLRoutes(r)
 
 	if err := r.Run(":8080"); err != nil {
 		panic(err)

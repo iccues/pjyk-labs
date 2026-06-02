@@ -31,6 +31,7 @@ func GetAnimePage(
 	sortBy dto.SortBy,
 ) (*common.Page[model.Anime], error) {
 	conn := gorm.G[model.Anime](db.GetDb()).
+		Preload("Mappings", nil).
 		Scopes(
 			model.ReviewStatusIsAPPROVED(),
 			model.OrderBy(sortBy),
@@ -44,6 +45,7 @@ func GetAnimePageBySearch(
 	pageNumber, pageSize int,
 ) (*common.Page[model.Anime], error) {
 	conn := gorm.G[model.Anime](db.GetDb()).
+		Preload("Mappings", nil).
 		Scopes(
 			model.ReviewStatusIsAPPROVED(),
 			model.SimilarTitle(keyword),
