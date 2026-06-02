@@ -5,5 +5,5 @@
 这个仓库目前包含三部分：
 
 - `web-rest`：从 `pjyk-web` 前台部分裁剪出来的 REST 版前端
-- `api-go`：使用 Go 实现的后端
-- `api-cs`：使用 C# 实现的后端
+- `server-go`：使用 Go 实现的后端
+- `server-csharp`：使用 C# 实现的后端
