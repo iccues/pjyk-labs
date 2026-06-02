@@ -11,7 +11,7 @@ import (
 )
 
 func RegisterAnimeRoutes(r *gin.Engine) {
-	anime := r.Group("/api/anime")
+	anime := r.Group("/api/v1/anime")
 	{
 		anime.GET("", GetAnimePage)
 		anime.GET("/search", GetAnimePageBySearch)

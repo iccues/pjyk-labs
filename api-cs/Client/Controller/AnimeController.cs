@@ -8,7 +8,7 @@ using Shared.Dto;
 namespace Client.Controller;
 
 [ApiController]
-[Route("/api/anime")]
+[Route("/api/v1/anime")]
 public class AnimeController(AnimeService animeService, IMapper mapper) : ControllerBase
 {
     [HttpGet]
